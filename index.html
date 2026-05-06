@@ -20,341 +20,60 @@
       --radius: 10px;
       --shadow: 0 2px 16px rgba(160,73,106,0.10);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 40px 16px 60px;
-    }
-
-    .wrapper {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* HEADER */
-    .header {
-      background: var(--vinho);
-      border-radius: var(--radius) var(--radius) 0 0;
-      padding: 32px 36px 24px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-    .header::after {
-      content: '';
-      position: absolute;
-      right: -30px; top: -30px;
-      width: 160px; height: 160px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.06);
-    }
-    .header-logo {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .logo-name {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 22px;
-      color: #fff;
-      letter-spacing: 0.5px;
-      line-height: 1;
-    }
+    body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 40px 16px 60px; }
+    .wrapper { max-width: 720px; margin: 0 auto; }
+    .header { background: var(--vinho); border-radius: var(--radius) var(--radius) 0 0; padding: 32px 36px 24px; display: flex; align-items: center; gap: 20px; position: relative; overflow: hidden; }
+    .header::after { content: ''; position: absolute; right: -30px; top: -30px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.06); }
+    .header-logo { display: flex; flex-direction: column; align-items: flex-start; }
+    .logo-name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 22px; color: #fff; letter-spacing: 0.5px; line-height: 1; }
     .logo-name span { color: var(--gold); }
-    .logo-sub {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-size: 11px;
-      color: rgba(255,255,255,0.7);
-      margin-top: 4px;
-      letter-spacing: 1px;
-    }
-    .header-title {
-      margin-left: auto;
-      text-align: right;
-    }
-    .header-title h1 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    .header-title p {
-      font-size: 11px;
-      color: rgba(255,255,255,0.65);
-      margin-top: 4px;
-      font-family: 'Lora', serif;
-      font-style: italic;
-    }
-
-    .accent-bar {
-      height: 4px;
-      background: linear-gradient(90deg, var(--gold), var(--vinho-light));
-    }
-
-    .card {
-      background: var(--white);
-      border-radius: 0 0 var(--radius) var(--radius);
-      box-shadow: var(--shadow);
-      padding: 36px 36px 40px;
-    }
-
+    .logo-sub { font-family: 'Lora', serif; font-style: italic; font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 4px; letter-spacing: 1px; }
+    .header-title { margin-left: auto; text-align: right; }
+    .header-title h1 { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-title p { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px; font-family: 'Lora', serif; font-style: italic; }
+    .accent-bar { height: 4px; background: linear-gradient(90deg, var(--gold), var(--vinho-light)); }
+    .card { background: var(--white); border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); padding: 36px 36px 40px; }
     .section { margin-bottom: 32px; }
-    .section-title {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--vinho);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
+    .section-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--vinho); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .col-span-2 { grid-column: span 2; }
-
     .field { display: flex; flex-direction: column; gap: 6px; }
-    label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-    input[type="text"],
-    input[type="date"],
-    input[type="number"],
-    select,
-    textarea {
-      border: 1.5px solid var(--border);
-      border-radius: 7px;
-      padding: 10px 13px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13.5px;
-      color: var(--text);
-      background: var(--white);
-      transition: border-color .2s, box-shadow .2s;
-      outline: none;
-      width: 100%;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--vinho);
-      box-shadow: 0 0 0 3px rgba(160,73,106,0.12);
-    }
+    label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    input[type="text"], input[type="date"], input[type="number"], select, textarea { border: 1.5px solid var(--border); border-radius: 7px; padding: 10px 13px; font-family: 'Montserrat', sans-serif; font-size: 13.5px; color: var(--text); background: var(--white); transition: border-color .2s, box-shadow .2s; outline: none; width: 100%; }
+    input:focus, select:focus, textarea:focus { border-color: var(--vinho); box-shadow: 0 0 0 3px rgba(160,73,106,0.12); }
     textarea { resize: vertical; min-height: 70px; }
-
-    /* RADIO */
-    .radio-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-    .radio-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      text-transform: none;
-      letter-spacing: 0;
-      padding: 8px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 50px;
-      transition: all .2s;
-      user-select: none;
-    }
-    .radio-label:hover {
-      border-color: var(--vinho-light);
-      background: var(--vinho-pale);
-    }
+    .radio-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2px; }
+    .radio-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text); text-transform: none; letter-spacing: 0; padding: 8px 16px; border: 1.5px solid var(--border); border-radius: 50px; transition: all .2s; user-select: none; }
+    .radio-label:hover { border-color: var(--vinho-light); background: var(--vinho-pale); }
     .radio-label input { display: none; }
-    .radio-label.selected {
-      border-color: var(--vinho);
-      background: var(--vinho-pale);
-      color: var(--vinho-dark);
-    }
-    .radio-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      background: #fff;
-      flex-shrink: 0;
-      transition: all .2s;
-    }
-    .radio-label.selected .radio-dot {
-      background: var(--vinho);
-      border-color: var(--vinho);
-    }
-
-    /* DYNAMIC BLOCKS */
-    .dynamic-block {
-      display: none;
-      margin-top: 16px;
-      padding: 20px;
-      background: var(--vinho-pale);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      animation: fadeIn .2s ease;
-    }
+    .radio-label.selected { border-color: var(--vinho); background: var(--vinho-pale); color: var(--vinho-dark); }
+    .radio-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--border); background: #fff; flex-shrink: 0; transition: all .2s; }
+    .radio-label.selected .radio-dot { background: var(--vinho); border-color: var(--vinho); }
+    .dynamic-block { display: none; margin-top: 16px; padding: 20px; background: var(--vinho-pale); border: 1.5px solid var(--border); border-radius: var(--radius); animation: fadeIn .2s ease; }
     .dynamic-block.visible { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* FIADOR ITEM */
-    .fiador-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      align-items: end;
-      margin-bottom: 12px;
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .fiador-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-bottom: 12px; }
     .fiador-item:last-child { margin-bottom: 0; }
-
-    /* BTN ADD */
-    .btn-add {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 14px;
-      padding: 8px 18px;
-      border-radius: 50px;
-      border: 1.5px dashed var(--vinho-light);
-      background: transparent;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--vinho);
-      cursor: pointer;
-      transition: all .2s;
-    }
-    .btn-add:hover {
-      background: var(--vinho-pale);
-      border-color: var(--vinho);
-    }
-
-    /* BTN REMOVE */
-    .btn-remove {
-      padding: 9px 13px;
-      border-radius: 7px;
-      border: 1.5px solid #e8c4ce;
-      background: #fff0f4;
-      color: var(--vinho);
-      font-size: 14px;
-      cursor: pointer;
-      transition: all .2s;
-      line-height: 1;
-    }
+    .btn-add { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; padding: 8px 18px; border-radius: 50px; border: 1.5px dashed var(--vinho-light); background: transparent; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--vinho); cursor: pointer; transition: all .2s; }
+    .btn-add:hover { background: var(--vinho-pale); border-color: var(--vinho); }
+    .btn-remove { padding: 9px 13px; border-radius: 7px; border: 1.5px solid #e8c4ce; background: #fff0f4; color: var(--vinho); font-size: 14px; cursor: pointer; transition: all .2s; line-height: 1; }
     .btn-remove:hover { background: #ffd6e0; border-color: var(--vinho); }
-
-    /* ACTIONS */
-    .actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-      margin-top: 36px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-    .btn-secondary {
-      padding: 12px 26px;
-      border-radius: 7px;
-      border: 1.5px solid var(--border);
-      background: transparent;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all .2s;
-    }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .btn-secondary { padding: 12px 26px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all .2s; }
     .btn-secondary:hover { border-color: var(--vinho); color: var(--vinho); }
-
-    .btn-primary {
-      padding: 12px 32px;
-      border-radius: 7px;
-      border: none;
-      background: var(--vinho);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      letter-spacing: 0.5px;
-      transition: background .2s, transform .15s;
-    }
+    .btn-primary { padding: 12px 32px; border-radius: 7px; border: none; background: var(--vinho); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; letter-spacing: 0.5px; transition: background .2s, transform .15s; }
     .btn-primary:hover { background: var(--vinho-dark); transform: translateY(-1px); }
     .btn-primary:active { transform: translateY(0); }
-
-    .footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-family: 'Lora', serif;
-      font-style: italic;
-    }
-
-    /* TOAST */
-    .toast {
-      display: none;
-      position: fixed;
-      bottom: 32px; right: 32px;
-      background: #2e7d52;
-      color: #fff;
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-      z-index: 999;
-      animation: slideIn .3s ease;
-    }
-    @keyframes slideIn {
-      from { transform: translateY(20px); opacity: 0; }
-      to   { transform: translateY(0); opacity: 1; }
-    }
-
-    @media print {
-      body { background: white; padding: 0; }
-      .actions { display: none; }
-      .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-
-    @media (max-width: 560px) {
-      .card { padding: 24px 18px 32px; }
-      .header { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
-      .header-title { margin-left: 0; text-align: left; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .col-span-2 { grid-column: span 1; }
-      .fiador-item { grid-template-columns: 1fr auto; }
-    }
+    .footer { text-align: center; margin-top: 24px; font-size: 11px; color: var(--text-muted); font-family: 'Lora', serif; font-style: italic; }
+    .toast { display: none; position: fixed; bottom: 32px; right: 32px; background: #2e7d52; color: #fff; padding: 14px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 20px rgba(0,0,0,0.2); z-index: 999; animation: slideIn .3s ease; }
+    @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @media print { body { background: white; padding: 0; } .actions { display: none; } .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    @media (max-width: 560px) { .card { padding: 24px 18px 32px; } .header { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 12px; } .header-title { margin-left: 0; text-align: left; } .grid-2 { grid-template-columns: 1fr; } .col-span-2 { grid-column: span 1; } .fiador-item { grid-template-columns: 1fr auto; } }
   </style>
 </head>
 <body>
-
 <div class="wrapper">
   <div class="header">
     <div class="header-logo">
@@ -379,7 +98,6 @@
             <label>Código do Inquilino</label>
             <input type="text" name="codigo_inquilino" placeholder="Código do inquilino" />
           </div>
-
         </div>
       </div>
 
@@ -389,30 +107,13 @@
         <div class="field">
           <label>Tipo de garantia</label>
           <div class="radio-group" data-name="tipo_garantia" id="grupoGarantia">
-            <label class="radio-label">
-              <input type="radio" name="tipo_garantia" value="CredPago" />
-              <span class="radio-dot"></span> CredPago
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="tipo_garantia" value="Caução" />
-              <span class="radio-dot"></span> Caução
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="tipo_garantia" value="Fiador" />
-              <span class="radio-dot"></span> Fiador
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="tipo_garantia" value="Seguro fiança" />
-              <span class="radio-dot"></span> Seguro Fiança
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="tipo_garantia" value="Seguro Fiança Porto Seguro" />
-              <span class="radio-dot"></span> Porto Seguro
-            </label>
+            <label class="radio-label"><input type="radio" name="tipo_garantia" value="CredPago" /><span class="radio-dot"></span> CredPago</label>
+            <label class="radio-label"><input type="radio" name="tipo_garantia" value="Caução" /><span class="radio-dot"></span> Caução</label>
+            <label class="radio-label"><input type="radio" name="tipo_garantia" value="Fiador" /><span class="radio-dot"></span> Fiador</label>
+            <label class="radio-label"><input type="radio" name="tipo_garantia" value="Seguro fiança" /><span class="radio-dot"></span> Seguro Fiança</label>
+            <label class="radio-label"><input type="radio" name="tipo_garantia" value="Seguro Fiança Porto Seguro" /><span class="radio-dot"></span> Porto Seguro</label>
           </div>
         </div>
-
-        <!-- FIADORES -->
         <div class="dynamic-block" id="blocoFiadores">
           <div class="section-title" style="margin-bottom:12px;">Fiadores</div>
           <div id="listaFiadores">
@@ -423,9 +124,66 @@
               </div>
             </div>
           </div>
-          <button type="button" class="btn-add" onclick="adicionarFiador()">
-            + Adicionar outro fiador
-          </button>
+          <button type="button" class="btn-add" onclick="adicionarFiador()">+ Adicionar outro fiador</button>
+        </div>
+      </div>
+
+      <!-- REPASSE -->
+      <div class="section">
+        <div class="section-title">Forma de Repasse</div>
+        <div class="field">
+          <label>Como será feito o repasse?</label>
+          <div class="radio-group" data-name="tipo_repasse" id="grupoRepasse">
+            <label class="radio-label"><input type="radio" name="tipo_repasse" value="Imobiliária" /><span class="radio-dot"></span> Imobiliária</label>
+            <label class="radio-label"><input type="radio" name="tipo_repasse" value="TED" /><span class="radio-dot"></span> TED</label>
+          </div>
+        </div>
+
+        <div class="dynamic-block" id="blocoTED">
+          <div class="grid-2">
+            <div class="field">
+              <label>Nome do Banco</label>
+              <input type="text" name="banco_nome" placeholder="Ex: Banco do Brasil" />
+            </div>
+            <div class="field">
+              <label>Número do Banco</label>
+              <input type="text" name="banco_numero" placeholder="Ex: 001" />
+            </div>
+            <div class="field">
+              <label>Agência</label>
+              <input type="text" name="banco_agencia" placeholder="Ex: 1234" />
+            </div>
+            <div class="field">
+              <label>Nº da Conta com Dígito</label>
+              <input type="text" name="banco_conta" placeholder="Ex: 12345-6" />
+            </div>
+            <div class="field col-span-2">
+              <label>Tipo de Conta</label>
+              <div class="radio-group" data-name="tipo_conta" id="grupoConta">
+                <label class="radio-label"><input type="radio" name="tipo_conta" value="Corrente" /><span class="radio-dot"></span> Corrente</label>
+                <label class="radio-label"><input type="radio" name="tipo_conta" value="Poupança" /><span class="radio-dot"></span> Poupança</label>
+              </div>
+            </div>
+            <div class="field col-span-2">
+              <label>A conta é de terceiros?</label>
+              <div class="radio-group" data-name="conta_terceiros" id="grupoTerceiros">
+                <label class="radio-label"><input type="radio" name="conta_terceiros" value="Sim" /><span class="radio-dot"></span> Sim</label>
+                <label class="radio-label"><input type="radio" name="conta_terceiros" value="Não" /><span class="radio-dot"></span> Não</label>
+              </div>
+            </div>
+          </div>
+          <div class="dynamic-block" id="blocoTerceiros" style="margin-top:16px; background:#fff0f5;">
+            <div class="grid-2">
+              <div class="field">
+                <label>Nome do Titular</label>
+                <input type="text" name="terceiro_nome" placeholder="Nome completo do titular" />
+              </div>
+              <div class="field">
+                <label>CPF / CNPJ do Titular</label>
+                <input type="text" name="terceiro_cpf_cnpj" placeholder="000.000.000-00" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -435,17 +193,10 @@
         <div class="field">
           <label>Há locatários solidários?</label>
           <div class="radio-group" data-name="tem_solidario" id="grupoSolidario">
-            <label class="radio-label">
-              <input type="radio" name="tem_solidario" value="Sim" />
-              <span class="radio-dot"></span> Sim
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="tem_solidario" value="Não" />
-              <span class="radio-dot"></span> Não
-            </label>
+            <label class="radio-label"><input type="radio" name="tem_solidario" value="Sim" /><span class="radio-dot"></span> Sim</label>
+            <label class="radio-label"><input type="radio" name="tem_solidario" value="Não" /><span class="radio-dot"></span> Não</label>
           </div>
         </div>
-
         <div class="dynamic-block" id="blocoSolidarios">
           <div id="listaSolidarios">
             <div class="fiador-item" id="solidario-1">
@@ -455,9 +206,7 @@
               </div>
             </div>
           </div>
-          <button type="button" class="btn-add" onclick="adicionarSolidario()">
-            + Adicionar outro locatário solidário
-          </button>
+          <button type="button" class="btn-add" onclick="adicionarSolidario()">+ Adicionar outro locatário solidário</button>
         </div>
       </div>
 
@@ -471,9 +220,7 @@
     </form>
   </div>
 
-  <div class="footer">
-    Projetar Imóveis · CRECI 2709J · Av. Cel. João Fernandes, 546 – Urussanguinha – Araranguá/SC
-  </div>
+  <div class="footer">Projetar Imóveis · CRECI 2709J · Av. Cel. João Fernandes, 546 – Urussanguinha – Araranguá/SC</div>
 </div>
 
 <div class="toast" id="toast">✓ Ficha salva com sucesso!</div>
@@ -482,7 +229,6 @@
   let contadorFiador = 1;
   let contadorSolidario = 1;
 
-  // Radio pill selection
   document.querySelectorAll('.radio-group').forEach(group => {
     group.querySelectorAll('.radio-label').forEach(label => {
       label.addEventListener('click', () => {
@@ -491,31 +237,26 @@
         label.classList.add('selected');
         label.querySelector('input').checked = true;
 
-        // Lógica de exibição dinâmica
         if (groupName === 'tipo_garantia') {
           const val = label.querySelector('input').value;
-          const blocoFiadores = document.getElementById('blocoFiadores');
-          if (val === 'Fiador') {
-            blocoFiadores.classList.add('visible');
-          } else {
-            blocoFiadores.classList.remove('visible');
-          }
+          document.getElementById('blocoFiadores').classList.toggle('visible', val === 'Fiador');
         }
-
         if (groupName === 'tem_solidario') {
           const val = label.querySelector('input').value;
-          const blocoSolidarios = document.getElementById('blocoSolidarios');
-          if (val === 'Sim') {
-            blocoSolidarios.classList.add('visible');
-          } else {
-            blocoSolidarios.classList.remove('visible');
-          }
+          document.getElementById('blocoSolidarios').classList.toggle('visible', val === 'Sim');
+        }
+        if (groupName === 'tipo_repasse') {
+          const val = label.querySelector('input').value;
+          document.getElementById('blocoTED').classList.toggle('visible', val === 'TED');
+        }
+        if (groupName === 'conta_terceiros') {
+          const val = label.querySelector('input').value;
+          document.getElementById('blocoTerceiros').classList.toggle('visible', val === 'Sim');
         }
       });
     });
   });
 
-  // Adicionar fiador
   function adicionarFiador() {
     contadorFiador++;
     const lista = document.getElementById('listaFiadores');
@@ -527,13 +268,11 @@
         <label>Código do Fiador ${contadorFiador}</label>
         <input type="text" name="codigo_fiador[]" placeholder="Código do fiador" />
       </div>
-      <button type="button" class="btn-remove" onclick="removerItem('fiador-${contadorFiador}')" title="Remover">✕</button>
-    `;
+      <button type="button" class="btn-remove" onclick="removerItem('fiador-${contadorFiador}')" title="Remover">✕</button>`;
     lista.appendChild(div);
     div.querySelector('input').focus();
   }
 
-  // Adicionar locatário solidário
   function adicionarSolidario() {
     contadorSolidario++;
     const lista = document.getElementById('listaSolidarios');
@@ -545,19 +284,16 @@
         <label>Código do Locatário Solidário ${contadorSolidario}</label>
         <input type="text" name="codigo_solidario[]" placeholder="Código do locatário solidário" />
       </div>
-      <button type="button" class="btn-remove" onclick="removerItem('solidario-${contadorSolidario}')" title="Remover">✕</button>
-    `;
+      <button type="button" class="btn-remove" onclick="removerItem('solidario-${contadorSolidario}')" title="Remover">✕</button>`;
     lista.appendChild(div);
     div.querySelector('input').focus();
   }
 
-  // Remover item
   function removerItem(id) {
     const el = document.getElementById(id);
     if (el) el.remove();
   }
 
-  // Form submit
   document.getElementById('fichaForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const data = {};
@@ -570,18 +306,13 @@
         data[k] = v;
       }
     });
-
     try {
       const res = await fetch('https://dinastia-n8n-webhook.saxddq.easypanel.host/webhook/e5ee6c50-8fe9-426d-929d-bf987b6b1f93', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
       });
-      if (res.ok) {
-        showToast();
-      } else {
-        alert('Erro ao enviar ficha. Tente novamente.');
-      }
+      if (res.ok) { showToast(); } else { alert('Erro ao enviar ficha. Tente novamente.'); }
     } catch (err) {
       alert('Erro de conexão com o servidor. Verifique sua internet.');
     }
@@ -597,9 +328,9 @@
     if (!confirm('Deseja limpar todos os campos?')) return;
     document.getElementById('fichaForm').reset();
     document.querySelectorAll('.radio-label').forEach(l => l.classList.remove('selected'));
-    document.getElementById('blocoFiadores').classList.remove('visible');
-    document.getElementById('blocoSolidarios').classList.remove('visible');
-    // Remove fiadores/solidários extras
+    ['blocoFiadores','blocoSolidarios','blocoTED','blocoTerceiros'].forEach(id => {
+      document.getElementById(id).classList.remove('visible');
+    });
     const listaFiadores = document.getElementById('listaFiadores');
     while (listaFiadores.children.length > 1) listaFiadores.removeChild(listaFiadores.lastChild);
     contadorFiador = 1;
